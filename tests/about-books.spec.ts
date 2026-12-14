@@ -14,7 +14,7 @@ test.describe('About Page - Books Section (pw-2hd)', () => {
   test('displays correct number of books @books', async ({ page }) => {
     const bookCards = page.locator('[role="article"]');
     const count = await bookCards.count();
-    expect(count).toBe(9);
+    expect(count).toBe(10);
   });
 
   test('each book card has required fields @books', async ({ page }) => {
@@ -73,6 +73,11 @@ test.describe('About Page - Books Section (pw-2hd)', () => {
   test('DDD "Blue Book" and "Red Book" are present @books', async ({ page }) => {
     await expect(page.locator('h3', { hasText: /^\s*Domain-Driven Design\s*$/ })).toBeVisible();
     await expect(page.locator('h3', { hasText: 'Implementing Domain-Driven Design' })).toBeVisible();
+  });
+
+  test('book "Good to Great" is present @books', async ({ page }) => {
+    await expect(page.locator('h3', { hasText: 'Good to Great' })).toBeVisible();
+    await expect(page.locator('text=Jim Collins')).toBeVisible();
   });
 
   test('book cards display theme tags @books', async ({ page }) => {
@@ -180,7 +185,7 @@ test.describe('About Page - Books Section (pw-2hd)', () => {
     // Check that articles follow the heading
     const articles = page.locator('[role="article"]');
     const count = await articles.count();
-    expect(count).toBe(9);
+    expect(count).toBe(10);
   });
 
   test('all books have years displayed @books', async ({ page }) => {
