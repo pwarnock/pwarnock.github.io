@@ -14,7 +14,7 @@ test.describe('About Page - Books Section (pw-2hd)', () => {
   test('displays correct number of books @books', async ({ page }) => {
     const bookCards = page.locator('[role="article"]');
     const count = await bookCards.count();
-    expect(count).toBe(6);
+    expect(count).toBe(7);
   });
 
   test('each book card has required fields @books', async ({ page }) => {
@@ -33,52 +33,47 @@ test.describe('About Page - Books Section (pw-2hd)', () => {
     await expect(description).toBeVisible();
   });
 
-  test('book "Thinking, Fast and Slow" is present @books', async ({ page }) => {
-    const book = page.locator('h3', { hasText: 'Thinking, Fast and Slow' });
-    await expect(book).toBeVisible();
-
-    // Verify author
-    const author = page.locator('text=Daniel Kahneman');
-    await expect(author).toBeVisible();
-  });
-
-  test('book "The Phoenix Project" is present @books', async ({ page }) => {
-    const book = page.locator('h3', { hasText: 'The Phoenix Project' });
-    await expect(book).toBeVisible();
-  });
-
-  test('book "Accelerate" is present @books', async ({ page }) => {
-    const book = page.locator('h3', { hasText: 'Accelerate' });
-    await expect(book).toBeVisible();
-  });
-
   test('book "Poke the Box" is present @books', async ({ page }) => {
     const book = page.locator('h3', { hasText: 'Poke the Box' });
     await expect(book).toBeVisible();
-
-    // Verify author
-    const author = page.locator('text=Seth Godin');
-    await expect(author).toBeVisible();
+    await expect(page.locator('text=Seth Godin')).toBeVisible();
   });
 
-  test('book "Team of Rivals" is present @books', async ({ page }) => {
-    const book = page.locator('h3', { hasText: 'Team of Rivals' });
-    await expect(book).toBeVisible();
+  test('book "The Phoenix Project" is present @books', async ({ page }) => {
+    await expect(page.locator('h3', { hasText: 'The Phoenix Project' })).toBeVisible();
   });
 
-  test('book "The Mythical Man-Month" is present @books', async ({ page }) => {
-    const book = page.locator('h3', { hasText: 'The Mythical Man-Month' });
-    await expect(book).toBeVisible();
+  test('book "Team Topologies" is present @books', async ({ page }) => {
+    await expect(page.locator('h3', { hasText: 'Team Topologies' })).toBeVisible();
+  });
 
-    // Verify author
-    const author = page.locator('text=Fred Brooks');
-    await expect(author).toBeVisible();
+  test('book "Extreme Programming Explained" is present @books', async ({ page }) => {
+    await expect(page.locator('h3', { hasText: 'Extreme Programming Explained' })).toBeVisible();
+    await expect(page.locator('text=Kent Beck')).toBeVisible();
+  });
+
+  test('book "Designing Data-Intensive Applications" is present @books', async ({ page }) => {
+    await expect(
+      page.locator('h3', { hasText: 'Designing Data-Intensive Applications' })
+    ).toBeVisible();
+  });
+
+  test('book "Patterns of Enterprise Application Architecture" is present @books', async ({
+    page,
+  }) => {
+    await expect(
+      page.locator('h3', { hasText: 'Patterns of Enterprise Application Architecture' })
+    ).toBeVisible();
+  });
+
+  test('book "Enterprise Integration Patterns" is present @books', async ({ page }) => {
+    await expect(page.locator('h3', { hasText: 'Enterprise Integration Patterns' })).toBeVisible();
   });
 
   test('book cards display theme tags @books', async ({ page }) => {
     const firstCard = page.locator('[role="article"]').first();
     const tags = firstCard.locator(
-      'span:has-text("Psychology"), span:has-text("Decision-Making"), span:has-text("Systems Thinking")'
+      'span:has-text("Leadership"), span:has-text("Shipping"), span:has-text("Initiative")'
     );
 
     const tagCount = await tags.count();
@@ -180,7 +175,7 @@ test.describe('About Page - Books Section (pw-2hd)', () => {
     // Check that articles follow the heading
     const articles = page.locator('[role="article"]');
     const count = await articles.count();
-    expect(count).toBe(6);
+    expect(count).toBe(7);
   });
 
   test('all books have years displayed @books', async ({ page }) => {
@@ -196,7 +191,7 @@ test.describe('About Page - Books Section (pw-2hd)', () => {
 
   test('theme tags are properly styled @books', async ({ page }) => {
     const firstCard = page.locator('[role="article"]').first();
-    const tags = firstCard.locator('span:has-text(/Psychology|Decision-Making|Systems Thinking/)');
+    const tags = firstCard.locator('span:has-text(/Leadership|Shipping|Initiative/)');
 
     const classes = await tags.first().getAttribute('class');
 
