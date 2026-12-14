@@ -35,9 +35,9 @@ description = "GDPR cookie consent banner"
 rollout_percentage = 100
 
 [flags.books_section]
-enabled = false
+enabled = true
 description = "Books that shaped me section on About page"
-rollout_percentage = 0
+rollout_percentage = 100
 
 [flags.recruiter_cta]
 enabled = true
